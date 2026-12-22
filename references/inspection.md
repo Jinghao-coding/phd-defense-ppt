@@ -8,6 +8,16 @@ python3 scripts/inspect_pptx.py assets/examples/water-lab-en.pptx --require-note
 python3 scripts/inspect_pptx.py revised.pptx --notes-only original.pptx --expect-notes approved.json
 ```
 
+## 图形与字体
+
+```sh
+python3 scripts/inspect_pptx.py assets/examples/retrieval-zh.pptx --figures --require-notes
+```
+
+`--figures` 输出 JSON，按页增加 `figures`。第 2 页和第 4 页的 `connectors` 各有 6 条，查看每条线的 `source` 与 `target`。空端点可能是自由线，已写 ID 但找不到目标名称时，应回到原页核查。第 7 页的 `chart_data` 列出图表及关联内嵌包路径，另行打开工作簿核对系列范围、数值和缓存。检查报告可能含对象名称，公开前先审阅。
+
+`slide_fonts`、`layout_fonts` 及图表的 `fonts` 分别列出文件中直接声明的字体和字号。母版和主题继承、设备替代、自动缩放后的实际字号以放映为准。结合[字体与版式](typography.md)检查关键角色，不把最小声明字号直接当成正文。
+
 ## 怎样解读
 
 - 普通检查显示画幅、母版和版式数量，按文稿顺序列出页面。页码从 1 起，包含隐藏页。`--json` 还列出版式名称。实际自定义放映顺序和演讲者视图仍需在放映软件核实。

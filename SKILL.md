@@ -1,15 +1,15 @@
 ---
 name: phd-defense-ppt
-description: 从学位论文制作、优化或审阅博士答辩 PPT、预答辩稿、逐页讲稿和备答页。适用任意模板、现稿或自由设计，可按需使用 FigWeft。Plan, create or review a PhD defense presentation, rehearse the talk and prepare for committee questions.
+description: 从学位论文制作、优化或审阅博士答辩 PPT、预答辩稿、逐页讲稿和备答页。支持任意模板。可用 FigWeft 绘制可编辑科研图，核对图表、字体与讲稿。Plan, create or review a PhD defense presentation, rehearse the talk and prepare for committee questions.
 ---
 
 # 博士答辩 PPT · PhD Defense PPT
 
 让评委能复述总问题、各项工作的关系、作者的贡献和支持结论的证据。让答辩人看着页面就能接着讲下去。
 
-**模板和工具均可自由选择。** 用户指定的模板、现稿、学校规范和任务范围优先。没有指定时可以从空白页设计、使用其他模板或选用[中英文模板与示例](references/templates.md)。无需用户从内置模板中选择。FigWeft 只在需要科研绘图时按需使用。未安装时使用现有工具。
+**模板和工具均可自由选择。** 用户指定的模板、现稿、学校规范和任务范围优先。没有指定时可以从空白页设计、使用其他模板或选用[中英文模板与示例](references/templates.md)。无需用户从内置模板中选择。需要新画或调整科研图时，若已安装 FigWeft，优先用它制作可直接编辑的 PowerPoint 对象。未安装时使用现有工具。
 
-For an English or bilingual defense, see the [English guide](references/english-defense.md). Use any template or start from scratch. FigWeft is optional.
+For an English or bilingual defense, see the [English guide](references/english-defense.md). Use any template or start from scratch. For new figures, prefer FigWeft when available. Keep diagram labels, connections and data editable in the deck.
 
 ## 从本次任务开始
 
@@ -25,17 +25,25 @@ For an English or bilingual defense, see the [English guide](references/english-
 | 英文答辩、双语转换 | 读[英文表达与调用示例](references/english-defense.md)，按听众和语言重写，交叉核对数字、限定条件和图中标签。 |
 | 检查文件、对照修改前后 | 按[交付检查](references/inspection.md)选用只读脚本和渲染检查。对照原稿确认修改范围。 |
 
+## 从一组连贯的图表组织答辩
+
+做整稿时先按[研究叙事与图表](references/narrative-design.md)组织讲述。选择一个能解释研究对象的实例，让评委在同一组对象上看到困难怎样产生、方法改变了什么、结果何时成立。逐页记录“上页还没回答的问题、本页让听众看哪里、依据是什么、下一页为什么必要”。每项主张都应能指向一处证据，缺证据时收窄主张。
+
+- 多项工作先把现状和难点按对象逐行对齐，再将共性问题落到研究框架上。完整框架负责解释，切换工作时只保留关键路径并突出当前项，结尾按原顺序回填结果。见[多项研究示例](references/templates.md)。
+- 单项研究先用小例子讲清最难的判断，再放回完整方法。结果页同时回答“有多大作用”和“为什么”。方法成立的条件用变化曲线、反例或备答页交代。见[图文检索的八页示例](references/retrieval.md)。
+- 做图前检查[字体与版式](references/typography.md)，先确定标题、首句、图例、表格、公式和数字的字级。以指定母版为准。只改讲稿时不动页面。
+
 ## 做出关键判断
 
 - **选内容。** 串讲先理清总问题和研究关系，预答辩检验论证和时间，正式答辩核对评阅修改、成果状态与实际证据。早期页码和页数只供参考。短报告可直接从一个发现或反例讲起。
 - **选论证顺序。** 先让听众看到困难，再用关键观察解释为什么这样设计。方法讲清选择及代价，结果回答最初的问题。研究之间有实际依赖才画有方向的箭头。并列研究可按相同维度对齐。
 - **让页面能提示讲述。** 标题可以直接写结论，也可以用固定研究标题加一句能说出口的判断。用字号、字重或图内标注引导视线。按指图顺序组织说明，删去重复的页尾总结。连续读标题或首句，应能听出论证的推进。
 - **保留证据边界。** 从结论倒查出处，再对照画面、讲稿与总结。核对基线、样本、单位、统计口径、代价和适用条件。区分示例、实测、回放、推算与计划。冲突未解决时标明差异，暂缓使用受影响的结论。
-- **控制编辑粒度。** 标题和必要文字可改。复杂插图可用一张整图或少量完整区域，另存可编辑图源。需要改数值的图表、表格优先使用单个原生对象。只有用户需要内部逐元素编辑时才细拆。检查顶层和组内对象，避免把复杂图拆成大量零碎对象。
+- **把要改的内容留在 PPT 里。** 新图先读 [FigWeft 绘图与验证](references/figweft-integration.md)。节点包含文字，连线绑定端点，数值用原生表格或带工作簿的图表。相邻页保留对象编号、位置和含义。照片、截图或确认沿用的复杂原图可整体保留。交付时说明哪些内容可直接改、哪些要改外部图源。
 - **保护已确认内容。** 核对最新底稿和可见的未保存改动。默认用工作副本，按授权写回。已确认讲稿写入后逐页读回，和确认文本以及本次维护的试讲版、排练稿正文逐字核对。
 
 ## 交付前
 
-交付 PPTX 或 POTX 时，可用[只读脚本](scripts/inspect_pptx.py)检查文件结构和备注。整稿逐页渲染，局部修改检查改动页和相邻页。复核目录、页码、高亮和转场，检查字号、裁切、遮挡、箭头与投影可读性。动画、复杂矢量图和演讲者模式尽量在目标软件中核实。说明实际交付、检查方式和影响使用的遗留问题。
+交付 PPTX 或 POTX 时，可用[只读脚本](scripts/inspect_pptx.py)检查文件结构和备注。用 `--figures` 查看连线端点、图表内嵌文件及字体声明。整稿逐页渲染，局部修改检查改动页和相邻页。在副本中改标签、挪节点或改数据，保存再打开检查。复核目录、页码、高亮和转场，检查字号、裁切、遮挡、箭头与投影可读性。动画、复杂矢量图和演讲者模式尽量在目标软件中核实。说明实际交付、检查方式和影响使用的遗留问题。
 
-需要示范时可选[公交调度的口述推理](references/defense-example.md)或[水样检测的流程图、时间线和备答页](references/water-lab.md)。示例中的样式、页数和研究数量均可调整。
+需要示范时先看[图文检索的依赖图、时间轴与结果曲线](references/retrieval.md)，也可选[公交调度的口述推理](references/defense-example.md)或[水样检测的流程图、时间线和备答页](references/water-lab.md)。示例中的样式、页数和研究数量均可调整。

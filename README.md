@@ -1,8 +1,8 @@
 # PhD Defense PPT
 
-**English** · [简体中文](README.zh-CN.md) · [Preview the slides](assets/preview.jpg) · [Download ZIP](https://github.com/Jinghao-coding/phd-defense-ppt/archive/refs/heads/main.zip)
+**English** · [简体中文](README.zh-CN.md) · [Search demo](assets/examples/retrieval-en.jpg) · [Template preview](assets/preview.jpg) · [Download ZIP](https://github.com/Jinghao-coding/phd-defense-ppt/archive/refs/heads/main.zip)
 
-A Codex skill for turning a dissertation into a talk. Trace each claim to the evidence, decide what belongs in the main talk, and prepare speaker notes and backup slides for committee questions.
+A Codex skill for turning a dissertation into a talk. Follow one example from a research question through the method and evidence. Prepare speaker notes and backup slides for the questions a committee might ask.
 
 **Bring any template.** Keep your university’s slide master, revise an existing deck, or start from a blank slide. Choose the languages of the slides, figures and notes independently. The templates below and [FigWeft](https://github.com/Jinghao-coding/figweft) are optional.
 
@@ -31,6 +31,7 @@ Both approaches use the same fictional bus schedules. Compare them to see how th
 
 | Approach | English | 中文 |
 | --- | --- | --- |
+| Scheduling text and image search · 8 slides | [Example](assets/examples/retrieval-en.pptx?raw=1) | [示例](assets/examples/retrieval-zh.pptx?raw=1) |
 | One research question · 12 slides | [Template](assets/focus-en.potx?raw=1) · [Example](assets/focus-en.pptx?raw=1) | [模板](assets/focus-zh.potx?raw=1) · [示例](assets/focus-zh.pptx?raw=1) |
 | Multiple studies · 17 slides | [Template](assets/framework-en.potx?raw=1) · [Example](assets/framework-en.pptx?raw=1) | [模板](assets/framework-zh.potx?raw=1) · [示例](assets/framework-zh.pptx?raw=1) |
 | Lab experiment and Q&A · 6 slides | [Example](assets/examples/water-lab-en.pptx?raw=1) | [示例](assets/examples/water-lab-zh.pptx?raw=1) |
@@ -44,31 +45,39 @@ Open a **POTX** and use **Home → New Slide** to choose from 12 layouts. Each *
 
 </details>
 
-## How to explain a result
+## An eight-slide example
 
-Three stations send water samples to one analyzer. **Both schedules finish in 11 minutes. Does anyone get a report sooner?** Follow the right edge of each colored block.
+**Why does the user still have to wait when image search finishes early?** In the first schedule the image result is ready at 5 ms, yet the request takes 12 ms. Reversing the encoding order delays the image result by 2 ms and delivers the complete response 2 ms sooner.
 
-![The first schedule delivers reports at minutes 8, 10 and 11. The second delivers them at minutes 1, 3 and 11.](assets/examples/figures/time-en.svg)
+[English PPTX](assets/examples/retrieval-en.pptx?raw=1) · [中文 PPTX](assets/examples/retrieval-zh.pptx?raw=1) · [Assumptions and calculations](references/retrieval.md)
 
-In this fictional example, the mean wait across stations falls from 9.67 to 5 minutes, yet station A waits 3 minutes longer. Slide 6 takes a committee question one step further. If A needs its report by minute 9, which order works best?
+![Six slides trace a search request through the dependency graph, two schedules, the calculation and a sensitivity analysis](assets/examples/retrieval-en.jpg)
 
-[Preview the bilingual example](assets/examples/preview.jpg) · [Check the assumptions](assets/examples/water-lab.tex) · [Edit the figure in draw.io](assets/examples/figures/time-en.drawio?raw=1)
+Slides 2 and 4 keep the same nodes in place to show which path matters. Slides 3 and 5 put both schedules on the same scale. Slide 6 checks the arithmetic. Slide 7 varies one input to find the crossover. Slide 8 answers a committee question about sharing a CPU core. All timings are hypothetical.
 
-### Optional scientific figures
+## Edit the figures in PowerPoint
 
-The lab example includes [SVG and draw.io sources](references/water-lab.md) created with FigWeft. Each complex diagram occupies one picture in the deck. Edit the source and replace that picture to keep the slide easy to maintain. Tables remain editable in PowerPoint.
+For new diagrams and figure edits, the skill prefers [FigWeft](https://github.com/Jinghao-coding/figweft) when available. The retrieval and lab examples use native PowerPoint objects drawn with FigWeft. You can edit them without the plugin.
 
-If FigWeft is available, ask Codex to draw a new workflow from your methods section, verify each arrow against the text and preserve your slide master. Without it, use an existing figure, a plotting script or another editor. See the [integration guide](references/figweft-integration.md).
+- **Diagram** — On slide 2, move the node named `Search A` in the selection pane. Both connectors are attached to the node.
+- **Timeline** — Drag a cell boundary in a resource row to adjust the interval. Keep the shared scale and update the related numbers and notes.
+- **Results** — Select the line chart on slide 7 and use **Chart Design → Edit Data** to change the embedded workbook.
+
+The English examples use Arial. The Chinese retrieval and lab decks pair Microsoft YaHei with Times New Roman. A supplied slide master takes priority.
+
+[FigWeft integration](references/figweft-integration.md) · [Typography](references/typography.md) · [Lab slide preview](assets/examples/preview.jpg) · [Lab figure sources](references/water-lab.md)
 
 ## Check a deck locally
 
 The optional read-only inspector uses the Python 3.9+ standard library. From the repository root, try these commands.
 
 ```sh
-python3 scripts/inspect_pptx.py assets/examples/water-lab-en.pptx --require-notes
+python3 scripts/inspect_pptx.py assets/examples/retrieval-en.pptx --figures --require-notes
 python3 scripts/inspect_pptx.py assets/framework-en.potx --json
 ```
 
-It reports layouts, hidden slides, speaker notes and objects inside groups. For notes-only revisions, it can compare the deck with an original and approved text. Review rendered slides for wrapping, overlap and legibility.
+It reports layouts, hidden slides, speaker notes and objects inside groups. Use `--figures` to see connector bindings, chart workbooks and declared fonts. For notes-only revisions, it can compare the deck with an original and approved text. Review rendered slides for wrapping, overlap and legibility.
 
 [English and bilingual defenses](references/english-defense.md) · [Template guide](references/templates.md) · [Inspection guide](references/inspection.md) · [Skill instructions](SKILL.md)
+
+Released under the [MIT License](LICENSE).

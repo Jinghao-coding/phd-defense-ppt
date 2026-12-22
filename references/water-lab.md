@@ -8,7 +8,7 @@
 
 | 页 | 讲述任务 | 核对依据 |
 | --- | --- | --- |
-| 2 | 用一个点代表一份水样。沿站点、仪器和报告的方向读图。 | Laboratory workflow 中三站各 8、2、1 份，整批执行且无切换开销。 |
+| 2 | 从三个站点的送检份数开始，沿连接线指向同一台仪器和报告。 | Laboratory workflow 中三站各 8、2、1 份，整批执行且无切换开销。 |
 | 3 | 沿色块右端读出报告时刻。按站点保留相同颜色和字母。 | Two orders 中两行端点依次为 8、10、11 和 1、3、11，单位均为分钟。 |
 | 4 | 按站点对齐后再算平均，比较收益和代价。 | 站点等权。平均等待从 29/3 变为 15/3 分钟，A 站多等 3 分钟。 |
 | 5 | 在环境监测的问题中，区分每份水样和每个监测站。 | Aggregation 中标记比例按水样为 3/11，按站点等权为 (25% + 50% + 0%)/3。 |
@@ -18,7 +18,9 @@
 
 ## Editable figures
 
-The process figure and timeline were created with FigWeft from the fictional [source](../assets/examples/water-lab.tex). Each slide uses one high-resolution image for the diagram. Edit the SVG or draw.io source, export it and replace that image in your own layout. PowerPoint text, notes and tables remain editable. You can use these assets without installing FigWeft.
+在第 2 页直接修改站点、检测仪、报告及其连接线。第 3 页每行是一张单行表，可改文字并拖动相邻列的边界，每分钟对应 66 pt。改变时长后，核对两行的统一刻度、表格和讲稿。下方 SVG 与 draw.io 是同一算例的另一种画法，独立维护。
+
+FigWeft drew the native nodes and attached connectors on slide 2 and the editable timeline rows on slide 3 from the fictional [source](../assets/examples/water-lab.tex). Change them directly in PowerPoint. The separate SVG and draw.io files below illustrate an alternative layout with the same data. They do not update the deck automatically.
 
 | Figure | 中文图源 | English source |
 | --- | --- | --- |

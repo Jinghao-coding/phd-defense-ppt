@@ -114,7 +114,55 @@ def outside(obj, width, height):
     return x < 0 or y < 0 or x + w > width or y + h > height
 
 
-def inspect(archive, require_notes=False):
+def font_summary(root):
+    """Summarize explicit runs and defaults without guessing theme substitutions."""
+    faces = set()
+    sizes = set()
+    for props in root.iter():
+        if local(props.tag) not in {"rPr", "defRPr"}:
+            continue
+        if props.get("sz", "").isdigit():
+            sizes.add(int(props.get("sz")) / 100)
+        for face in props:
+            if local(face.tag) in {"latin", "ea", "cs"} and face.get("typeface"):
+                faces.add(face.get("typeface"))
+    return {"families": sorted(faces), "sizes_pt": sorted(sizes)}
+
+
+def figure_details(archive, links, path, objects, root, layout):
+    """Report saved connector bindings, workbook references and explicit type."""
+    names = {}
+    for obj in objects:
+        ident = obj.find("*/{*}cNvPr")
+        if ident is not None and ident.get("id"):
+            names[ident.get("id")] = ident.get("name", "")
+    edges, charts = [], []
+    for obj in objects:
+        if local(obj.tag) == "cxnSp":
+            edge = {}
+            for side, tag in [("source", "stCxn"), ("target", "endCxn")]:
+                endpoint = obj.find(".//{*}" + tag)
+                ref = endpoint.get("id") if endpoint is not None else None
+                edge[side] = None if ref is None else {"id": ref, "name": names.get(ref)}
+            edges.append(edge)
+        if local(obj.tag) != "graphicFrame":
+            continue
+        for chart in obj.findall(".//{*}chart"):
+            rid = next((v for k, v in chart.attrib.items() if k.endswith("}id")), "")
+            kind, part = links.get(path, {}).get(rid, ("", None))
+            if kind != "chart" or not part:
+                continue
+            content = ET.fromstring(archive.read(part))
+            book = linked(links, part, "package")
+            charts.append({"part": part, "workbook": book, "fonts": font_summary(content)})
+    return {
+        "connectors": edges, "chart_data": charts,
+        "slide_fonts": font_summary(root),
+        "layout_fonts": font_summary(ET.fromstring(archive.read(layout))) if layout else None,
+    }
+
+
+def inspect(archive, require_notes=False, figures=False):
     errors = []
     names = archive.namelist()
     if len(set(names)) != len(names):
@@ -172,6 +220,8 @@ def inspect(archive, require_notes=False):
             "outside_canvas": [index for index, node in enumerate(top, 1)
                                if outside(node, width, height)]
         })
+        if figures:
+            slides[-1]["figures"] = figure_details(archive, links, path, all_objects, root, layout)
     if not slides and "template" not in mime:
         errors.append("Presentation contains no slides")
     meta = []
@@ -270,6 +320,8 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("file", type=Path, help="presentation or template to inspect")
     cli.add_argument("--json", action="store_true", help="write JSON to standard output")
+    cli.add_argument("--figures", action="store_true",
+                     help="include connector bindings, chart data parts and explicit fonts in JSON")
     cli.add_argument("--require-notes", action="store_true", help="require notes on visible slides")
     cli.add_argument("--notes-only", type=Path, metavar="ORIGINAL",
                      help="detect edits outside notes, apart from core/app metadata")
@@ -278,16 +330,16 @@ def main():
     args = cli.parse_args()
     try:
         with ZipFile(args.file) as z:
-            report, notes = inspect(z, args.require_notes)
+            report, notes = inspect(z, args.require_notes, args.figures)
             verify(report, notes, z, args.notes_only, args.expect_notes)
     except (OSError, BadZipFile, ET.ParseError, ValueError, KeyError, RuntimeError) as exc:
         message = f"Cannot inspect input ({exc})"
-        if args.json:
+        if args.json or args.figures:
             print(json.dumps({"errors": [message]}, ensure_ascii=False))
         else:
             print(message, file=sys.stderr)
         return 2
-    if args.json:
+    if args.json or args.figures:
         print(json.dumps(report, indent=2, ensure_ascii=False))
     else:
         display(report)
