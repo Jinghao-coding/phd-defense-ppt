@@ -1,0 +1,6 @@
+interface:
+  display_name: "博士答辩 PPT · PhD Defense PPT"
+  short_description: "从论文规划答辩，沿用任意模板或自由设计，制作科研图、讲稿与备答页"
+  default_prompt: "使用 $phd-defense-ppt，按我的时长、语言和模板要求，从论文梳理总问题与证据，安排逐页画面、讲稿和答辩备问。"
+policy:
+  allow_implicit_invocation: true

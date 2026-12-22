@@ -1,0 +1,24 @@
+\documentclass{article}
+\title{Scheduling water samples in a shared laboratory}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+This fictional teaching example asks how the order of three batches affects the time at which each station receives its report. All quantities are assumptions for a worked example.
+\end{abstract}
+
+\section{Laboratory workflow}
+Stations A, B and C deliver batches of eight, two and one water samples to a common queue. All three batches are available at minute zero. A batch retains its station identifier.
+The scheduler selects one waiting batch when the analyzer is free. The laboratory has one analyzer. Testing one sample takes one minute. A batch runs to completion and switching batches takes no time. The analyzer releases a separate station report immediately after each batch.
+
+\section{Two orders}
+In order A, B, C the analyzer processes A from minute 0 to 8, B from 8 to 10 and C from 10 to 11. The report times sum to 29 minutes.
+In order C, B, A it processes C from 0 to 1, B from 1 to 3 and A from 3 to 11. The report times sum to 15 minutes. Both orders finish in 11 minutes. Station A waits three extra minutes for its report.
+
+\section{Aggregation}
+For illustration, the analyzer flags two of the eight samples at A, one of the two samples at B and none of the single sample at C. The pooled fraction is 3 out of 11. The unweighted mean of the three station fractions is one quarter. The assumed flags do not depend on the testing order.
+
+\section{Deadline}
+Suppose A needs its report by minute 9. At most one minute of work may precede A. The feasible orders are A B C, A C B and C A B. The sums of the three completion times are 29, 28 and 21 minutes respectively.
+\end{document}

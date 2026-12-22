@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="380" viewBox="0 0 1160 380" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round">
+<title>Comparing two batch orders</title><desc>Changing batch order moves report times but keeps total time at eleven minutes.</desc>
+<defs></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g id="region-1" data-evidence="p2 p3"><title>Common time scale</title>
+<text x="110" y="35.5" text-anchor="middle" font-size="25" font-weight="700" fill="#37546B">Batch order</text>
+<text x="680" y="35.5" text-anchor="middle" font-size="25" font-weight="700" fill="#37546B">Elapsed time from the start of testing (minutes)</text>
+</g>
+<g id="region-2" data-evidence="p2 p3"><title>Order ABC</title>
+<text x="111" y="119.86" text-anchor="middle" font-size="29" font-weight="700" fill="#102C47">A   B   C</text>
+<rect x="241" y="71" width="638" height="78" rx="3" fill="#174E8B" stroke="none" stroke-width="2"/>
+<text x="560" y="120.88" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF">A</text>
+<text x="880" y="179" text-anchor="middle" font-size="25" font-weight="700" fill="#174E8B">8</text>
+<rect x="881" y="71" width="158" height="78" rx="3" fill="#00735F" stroke="none" stroke-width="2"/>
+<text x="960" y="120.88" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF">B</text>
+<text x="1040" y="179" text-anchor="middle" font-size="25" font-weight="700" fill="#00735F">10</text>
+<rect x="1041" y="71" width="78" height="78" rx="3" fill="#A44817" stroke="none" stroke-width="2"/>
+<text x="1080" y="120.88" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF">C</text>
+<text x="1120" y="179" text-anchor="middle" font-size="25" font-weight="700" fill="#A44817">11</text>
+<text x="240" y="179" text-anchor="middle" font-size="25" font-weight="400" fill="#37546B">0</text>
+</g>
+<g id="region-3" data-evidence="p2 p3"><title>Order CBA</title>
+<text x="111" y="273.86" text-anchor="middle" font-size="29" font-weight="700" fill="#102C47">C   B   A</text>
+<rect x="241" y="225" width="78" height="78" rx="3" fill="#A44817" stroke="none" stroke-width="2"/>
+<text x="280" y="274.88" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF">C</text>
+<text x="320" y="333" text-anchor="middle" font-size="25" font-weight="700" fill="#A44817">1</text>
+<rect x="321" y="225" width="158" height="78" rx="3" fill="#00735F" stroke="none" stroke-width="2"/>
+<text x="400" y="274.88" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF">B</text>
+<text x="480" y="333" text-anchor="middle" font-size="25" font-weight="700" fill="#00735F">3</text>
+<rect x="481" y="225" width="638" height="78" rx="3" fill="#174E8B" stroke="none" stroke-width="2"/>
+<text x="800" y="274.88" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF">A</text>
+<text x="1120" y="333" text-anchor="middle" font-size="25" font-weight="700" fill="#174E8B">11</text>
+<text x="240" y="333" text-anchor="middle" font-size="25" font-weight="400" fill="#37546B">0</text>
+</g>
+</svg>
