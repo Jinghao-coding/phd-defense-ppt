@@ -29,7 +29,7 @@ For an English or bilingual defense, see the [English guide](references/english-
 
 做整稿时先按[研究叙事与图表](references/narrative-design.md)组织讲述。选择一个能解释研究对象的实例，让评委在同一组对象上看到困难怎样产生、方法改变了什么、结果何时成立。逐页记录“上页还没回答的问题、本页让听众看哪里、依据是什么、下一页为什么必要”。每项主张都应能指向一处证据，缺证据时收窄主张。
 
-- 多项工作先把现状和难点按对象逐行对齐，再将共性问题落到研究框架上。完整框架负责解释，切换工作时只保留关键路径并突出当前项，结尾按原顺序回填结果。见[多项研究示例](references/templates.md)。
+- 多项工作先把现状和难点按对象逐行对齐，再将共性问题落到研究框架上。完整框架负责解释，切换工作时只保留关键路径并突出当前项，结尾按原顺序回填结果。见[完整答辩示例](references/retrieval-defense.md)第 7–10 页的问题与框架、第 12、18、25、32 页的研究转场，以及第 40 页的总结。
 - 单项研究先用小例子讲清最难的判断，再放回完整方法。结果页同时回答“有多大作用”和“为什么”。方法成立的条件用变化曲线、反例或备答页交代。见[图文检索的八页示例](references/retrieval.md)。
 - 做图前检查[字体与版式](references/typography.md)，先确定标题、首句、图例、表格、公式和数字的字级。以指定母版为准。只改讲稿时不动页面。
 
@@ -46,4 +46,4 @@ For an English or bilingual defense, see the [English guide](references/english-
 
 交付 PPTX 或 POTX 时，可用[只读脚本](scripts/inspect_pptx.py)检查文件结构和备注。用 `--figures` 查看连线端点、图表内嵌文件及字体声明。整稿逐页渲染，局部修改检查改动页和相邻页。在副本中改标签、挪节点或改数据，保存再打开检查。复核目录、页码、高亮和转场，检查字号、裁切、遮挡、箭头与投影可读性。动画、复杂矢量图和演讲者模式尽量在目标软件中核实。说明实际交付、检查方式和影响使用的遗留问题。
 
-需要示范时先看[图文检索的依赖图、时间轴与结果曲线](references/retrieval.md)，也可选[公交调度的口述推理](references/defense-example.md)或[水样检测的流程图、时间线和备答页](references/water-lab.md)。示例中的样式、页数和研究数量均可调整。
+整场答辩可参考[43 页主讲和 5 页备答](references/retrieval-defense.md)。局部改图可看[图文检索的依赖图、时间轴与结果曲线](references/retrieval.md)，也可选[公交调度的口述推理](references/defense-example.md)或[水样检测的流程图、时间线和备答页](references/water-lab.md)。示例中的样式、页数和研究数量均可调整。

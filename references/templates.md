@@ -11,6 +11,8 @@ Use your own template, start from scratch, or borrow a single idea from the exam
 
 [对照预览 / Preview both approaches](../assets/preview.jpg)
 
+[完整博士答辩示例 / Full defense in Chinese](retrieval-defense.md)从一条图文检索请求讲到四项研究和合成仿真。可查看 [48 页 PPTX](../assets/examples/retrieval-defense-zh.pptx)、[12 页选览](../assets/examples/retrieval-defense-zh.jpg)和[实验脚本](../scripts/simulate_retrieval.py)。
+
 [图文检索算例](retrieval.md)演示如何从依赖图和时间轴讲到可复算的结果与适用范围。下载 [中文 PPTX](../assets/examples/retrieval-zh.pptx) 或 [English PPTX](../assets/examples/retrieval-en.pptx)。[字体与版式](typography.md)列出可随模板调整的字号层次。
 
 另有带流程图、执行时间线和备答页的[水样检测算例 / Laboratory example](water-lab.md)，可直接下载[中文 PPTX](../assets/examples/water-lab-zh.pptx) 或 [English PPTX](../assets/examples/water-lab-en.pptx)。

@@ -1,10 +1,18 @@
 # PhD Defense PPT
 
-**English** · [简体中文](README.zh-CN.md) · [Search demo](assets/examples/retrieval-en.jpg) · [Template preview](assets/preview.jpg) · [Download ZIP](https://github.com/Jinghao-coding/phd-defense-ppt/archive/refs/heads/main.zip)
+**English** · [简体中文](README.zh-CN.md) · [Use in Codex](#try-it-in-codex) · [Templates](#powerpoint-templates-and-examples) · [Download ZIP](https://github.com/Jinghao-coding/phd-defense-ppt/archive/refs/heads/main.zip)
 
-A Codex skill for turning a dissertation into a talk. Follow one example from a research question through the method and evidence. Prepare speaker notes and backup slides for the questions a committee might ask.
+`phd-defense-ppt` is a Codex skill for turning a dissertation into a talk. Connect each research question to a method and its evidence, then write speaker notes that follow the figures. Use any slide master or start from scratch.
 
-**Bring any template.** Keep your university’s slide master, revise an existing deck, or start from a blank slide. Choose the languages of the slides, figures and notes independently. The templates below and [FigWeft](https://github.com/Jinghao-coding/figweft) are optional.
+## A full 48-slide defense in Chinese · Scheduling multimodal search requests
+
+**[Download editable PPTX](assets/examples/retrieval-defense-zh.pptx?raw=1)** · [Read all 48 slides as a PDF](docs/retrieval-defense-zh.pdf) · [Preview 12 slides](assets/examples/retrieval-defense-zh.jpg) · [Slide guide in Chinese](references/retrieval-defense.md) · [Simulation code](scripts/simulate_retrieval.py)
+
+**Image search finishes in 5 ms. Why does the user wait 12 ms?** Four studies follow a text-and-image query as the service chooses which input to encode first, interleaves requests, queues work on shared CPU cores and estimates search times.
+
+[![Slides 3, 10, 26 and 36 show the motivating query, research framework, execution timeline and experimental results. Open the full PDF.](docs/retrieval-defense-preview.jpg)](docs/retrieval-defense-zh.pdf)
+
+**43 main slides and five backup slides, all with speaker notes.** Slides 7 and 8 pair prior work with open questions. Slide 10 maps out four studies, and slide 40 returns to the same diagram with the answers. Edit the ten charts in PowerPoint or reproduce the synthetic experiments in Python.
 
 ## Try it in Codex
 
@@ -15,7 +23,7 @@ mkdir -p "$HOME/.agents/skills"
 git clone https://github.com/Jinghao-coding/phd-defense-ppt.git "$HOME/.agents/skills/phd-defense-ppt"
 ```
 
-Alternatively, extract the ZIP, rename the extracted folder to `phd-defense-ppt` and put it in `~/.agents/skills/`. Check that `phd-defense-ppt/SKILL.md` sits directly inside the skill folder. Start a new Codex session and attach your dissertation, deck or template.
+Alternatively, extract the ZIP, rename the extracted folder to `phd-defense-ppt` and put it in `~/.agents/skills/`. Check that `phd-defense-ppt/SKILL.md` sits directly inside the skill folder. Start a new Codex session and attach your dissertation, deck or template. You can choose the languages of the slides, figure labels and speaker notes separately.
 
 **Plan a talk**
 
@@ -27,11 +35,11 @@ Alternatively, extract the ZIP, rename the extracted folder to `phd-defense-ppt`
 
 ## PowerPoint templates and examples
 
-Both approaches use the same fictional bus schedules. Compare them to see how the order of the argument changes. You can open these files directly in PowerPoint without installing the skill.
+The two templates use the same fictional bus schedules. Compare them to see how the order of the argument changes. You can open these files directly in PowerPoint without installing the skill.
 
 | Approach | English | 中文 |
 | --- | --- | --- |
-| Scheduling text and image search · 8 slides | [Example](assets/examples/retrieval-en.pptx?raw=1) | [示例](assets/examples/retrieval-zh.pptx?raw=1) |
+| Short search example · 8 slides | [Example](assets/examples/retrieval-en.pptx?raw=1) | [示例](assets/examples/retrieval-zh.pptx?raw=1) |
 | One research question · 12 slides | [Template](assets/focus-en.potx?raw=1) · [Example](assets/focus-en.pptx?raw=1) | [模板](assets/focus-zh.potx?raw=1) · [示例](assets/focus-zh.pptx?raw=1) |
 | Multiple studies · 17 slides | [Template](assets/framework-en.potx?raw=1) · [Example](assets/framework-en.pptx?raw=1) | [模板](assets/framework-zh.potx?raw=1) · [示例](assets/framework-zh.pptx?raw=1) |
 | Lab experiment and Q&A · 6 slides | [Example](assets/examples/water-lab-en.pptx?raw=1) | [示例](assets/examples/water-lab-zh.pptx?raw=1) |
@@ -59,9 +67,9 @@ Slides 2 and 4 keep the same nodes in place to show which path matters. Slides 3
 
 For new diagrams and figure edits, the skill prefers [FigWeft](https://github.com/Jinghao-coding/figweft) when available. The retrieval and lab examples use native PowerPoint objects drawn with FigWeft. You can edit them without the plugin.
 
-- **Diagram** — On slide 2, move the node named `Search A` in the selection pane. Both connectors are attached to the node.
-- **Timeline** — Drag a cell boundary in a resource row to adjust the interval. Keep the shared scale and update the related numbers and notes.
-- **Results** — Select the line chart on slide 7 and use **Chart Design → Edit Data** to change the embedded workbook.
+- **Diagram** — On slide 4 of the full defense, select `文本检索` (text search) in the Selection Pane. Move it to see both connectors follow.
+- **Timeline** — On slide 26, drag a cell boundary in a resource row to adjust the interval. Keep the shared scale and update the related numbers and notes.
+- **Results** — Select the line chart on slide 16 and use **Chart Design → Edit Data** to change the embedded workbook.
 
 The English examples use Arial. The Chinese retrieval and lab decks pair Microsoft YaHei with Times New Roman. A supplied slide master takes priority.
 
@@ -72,7 +80,7 @@ The English examples use Arial. The Chinese retrieval and lab decks pair Microso
 The optional read-only inspector uses the Python 3.9+ standard library. From the repository root, try these commands.
 
 ```sh
-python3 scripts/inspect_pptx.py assets/examples/retrieval-en.pptx --figures --require-notes
+python3 scripts/inspect_pptx.py assets/examples/retrieval-defense-zh.pptx --figures --require-notes
 python3 scripts/inspect_pptx.py assets/framework-en.potx --json
 ```
 
